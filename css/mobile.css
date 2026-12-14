@@ -324,11 +324,6 @@
     overflow-wrap: anywhere;
   }
 
-  .nav-wrap {
-    right: 0.8rem;
-    bottom: 2rem;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

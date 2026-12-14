@@ -45,21 +45,29 @@ $(function () {
         $(".header_wrap").removeClass("menus-open").addClass("menus-close")
     })
 
-    // 显示 cdtop
-    $(document).ready(function ($) {
-        var offset = 100,
-            scroll_top_duration = 700,
-            $back_to_top = $('.nav-wrap');
+    // back to top
+    var backToTop = document.createElement('button');
+    backToTop.type = 'button';
+    backToTop.className = 'nav-wrap cd-top';
+    backToTop.setAttribute('aria-label', '回到顶部');
+    document.body.appendChild(backToTop);
 
-        $(window).scroll(function () {
-            ($(this).scrollTop() > offset) ? $back_to_top.addClass('is-visible') : $back_to_top.removeClass('is-visible');
-        });
+    function updateBackToTop() {
+        var page = document.scrollingElement;
+        var threshold = Math.min(100, (page.scrollHeight - page.clientHeight) / 2);
+        backToTop.classList.toggle('is-visible', page.scrollTop > threshold);
+    }
 
-        $(".cd-top").on('click', function (event) {
-            event.preventDefault();
-            $('body,html').animate({
-                scrollTop: 0,
-            }, scroll_top_duration);
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    window.addEventListener('resize', updateBackToTop);
+    window.addEventListener('pageshow', updateBackToTop);
+    updateBackToTop();
+
+    backToTop.addEventListener('click', function () {
+        document.getElementById('site-name')?.focus({ preventScroll: true });
+        window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         });
     });
 
