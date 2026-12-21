@@ -8,7 +8,6 @@
     <link rel="shortcut icon" href=".././img/logo.ico">
     <link rel="stylesheet" href=".././css/index.css">
     <link rel="stylesheet" href=".././css/list.css">
-    <link rel="stylesheet" href=".././css/member.css">
     <link rel="stylesheet" href=".././css/all.min.css">
     <link rel="stylesheet" href=".././css/news.css">
     <link rel="stylesheet" href=".././css/navigation.css">
@@ -34,7 +33,11 @@
     </div>
     <main id="page_index_main"style="width: 75%">
         <div class="page" itemscope itemtype="http://schema.org/CreativeWork">
-            <div id="markdown-content" style="padding: 0 3.6rem">
+            <div id="markdown-content" lang="zh-CN">
+                <h2 id="recent-news">近期要闻</h2>
+                <ul id="news-list" aria-labelledby="recent-news"></ul>
+                <p id="news-status" role="status"></p>
+                <nav id="news-pages" aria-label="要闻分页" hidden></nav>
             </div>
         </div>
     </main>
@@ -48,62 +51,9 @@
     </div>
 </footer>
 <script src="../js/jquery.min.js"></script>
-<script src="../js/shwondown.min.js"></script>
 <script src="../js/main.js"></script>
-<script src="../js/add_menu_icon.js"></script>
 <script src=".././js/light.js"></script>
 <script>$('.social-btns .btn[href*="news"]').addClass('active');</script>
+<script type="module" src="./news.js"></script>
 </body>
 </html>
-<script>
-    fetch('近期要闻.md')
-        .then(response => response.text())
-        .then(markdownText => {
-            const converter = new showdown.Converter();
-            const html = converter.makeHtml(markdownText);
-            document.getElementById("markdown-content").innerHTML = html;
-        })
-        .catch(error => console.log(error));
-
-    /* 已改用 CSS sticky
-var divElement = document.getElementById("nav");
-
-    function getDistanceToBottom() {
-        const scrollHeight = document.documentElement.scrollHeight;
-        const scrollTop = document.documentElement.scrollTop;
-        const clientHeight = document.documentElement.clientHeight;
-        return scrollHeight - (scrollTop + clientHeight);
-    }
-
-
-    window.addEventListener('scroll', function() {
-        var scrollY = document.documentElement.scrollTop;
-        var distanceToBottom = getDistanceToBottom();
-        console.log(scrollY)
-        console.log('fibu'+distanceToBottom)
-        // if (scrollY > 250 && distanceToBottom > 50) {
-        //     divElement.style.position="sticky"
-        //     divElement.style.top="0%";
-        //     divElement.style.display="block";
-        //     console.log('fudong')
-        // }
-        if (scrollY > 250 ) {
-            divElement.style.position="sticky"
-            divElement.style.top="0%";
-            divElement.style.display="block";
-            console.log('fudong')
-        }
-        else {
-            divElement.style.position="relative"
-            console.log('relative')
-        }
-        // if(distanceToBottom<50){
-        //     divElement.style.position="sticky"
-        //     divElement.style.top="-25%";
-        //     console.log('dibufudong')
-        // }
-
-    });
-*/
-</script>
-
