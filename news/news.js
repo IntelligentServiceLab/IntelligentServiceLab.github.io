@@ -31,13 +31,16 @@ async function loadNews() {
         return;
     }
     const sidebar = document.querySelector('#nav');
+    const lastButton = sidebar.querySelector('.social-btns .btn:last-child');
     const layout = document.querySelector('.main-box');
     paginate(list, document.querySelector('#news-pages'), items.length, (start, end) => {
         list.replaceChildren(...items.slice(start, end).map(newsRow));
     }, () => {
        
+        const buttonBottom = lastButton.getBoundingClientRect().bottom - sidebar.getBoundingClientRect().top;
         return layout.getBoundingClientRect().top + window.scrollY
-            + parseFloat(getComputedStyle(sidebar).marginTop) + sidebar.offsetHeight - 20;
+            + parseFloat(getComputedStyle(sidebar).marginTop)
+            + Math.max(sidebar.offsetHeight - 20, buttonBottom);
     });
 }
 
