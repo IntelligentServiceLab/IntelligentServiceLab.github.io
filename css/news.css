@@ -46,6 +46,12 @@
     white-space: nowrap;
 }
 
+@container (min-width: 561px) {
+    #news-list.paged { line-height: 1.43; }
+    #news-list.paged time { line-height: 1.52; }
+    #news-list.paged li { padding-block: .15em; }
+}
+
 #news-status:empty { display: none; }
 
 #news-pages:not([hidden]), #news-pages div {
